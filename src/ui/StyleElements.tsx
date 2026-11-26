@@ -24,12 +24,16 @@ export function StyleNumbers({ style: s }: { style: BjcpStyle }) {
 }
 
 export function ColorScale({ range }: { range: [number, number] | null }) {
-  const samples = [2, 3, 4, 5, 6, 8, 10, 14, 18, 22, 30, 40];
+  const samples = [0, 1, 3, 5, 7, 9, 12, 15, 18, 22, 27, 35, 45, 50];
+  const position = (srm: number) => Math.max(0, Math.min(100, srm * 2));
+  const gradient = `linear-gradient(to right, ${samples.map(n => `${srmToHex(n)} ${position(n)}%`).join(', ')})`;
   return <div className="color-scale">
     <div className="color-scale-head"><span>Colore nel bicchiere</span><span>{rangeLabel(range, ' SRM')}</span></div>
-    <div className="color-samples" aria-hidden="true">{samples.map((n) => <span key={n}
-      className={range && n >= range[0] && n <= range[1] ? 'in-range' : ''}
-      style={{ background: srmToHex(n) }} />)}</div>
+    <div className="color-spectrum" aria-hidden="true" style={{ background: gradient }}>
+      {range && <span className="color-spectrum-range" style={{
+        left: `${position(range[0])}%`, width: `${position(range[1]) - position(range[0])}%`,
+      }} />}
+    </div>
     <div className="color-scale-labels"><span>Chiaro</span><span>Scuro</span></div>
     {!range && <p className="caption">Il BJCP non dichiara un intervallo di colore per questo stile.</p>}
   </div>;

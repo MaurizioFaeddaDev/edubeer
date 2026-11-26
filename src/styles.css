@@ -130,9 +130,8 @@ em { font-style: normal; }
 .style-preview > .style-numbers dd { font-size: var(--fs-md); }
 .color-scale { margin: 22px 0; }
 .color-scale-head, .color-scale-labels { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-xs); color: var(--foreground-muted); }
-.color-samples { display: flex; gap: 3px; height: 20px; margin: 10px 0 7px; }
-.color-samples > span { flex: 1; min-width: 0; border-radius: 2px; }
-.color-samples > span.in-range { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 1; }
+.color-spectrum { position: relative; height: 24px; margin: 14px 0 12px; border-radius: 999px; }
+.color-spectrum-range { position: absolute; top: -4px; bottom: -4px; min-width: 2px; border: 2px solid var(--accent); border-radius: 6px; box-shadow: inset 0 0 0 2px var(--surface-1), 0 0 0 2px var(--surface-1); }
 .overview-actions { margin: 22px 0 28px; font-size: var(--fs-sm); }
 .overview-section { padding-top: 20px; margin-top: 20px; border-top: 1px solid var(--border-soft); }
 .overview-section h3 { margin-bottom: 12px; }
