@@ -55,7 +55,7 @@ export function CatalogView({ beers, limit, onMore }: { beers: BjcpBeer[]; limit
                       </>
                     )}
                 </p>
-                <p className="bcard-cat">Intervalli dello stile · {s.category}</p>
+                <p className="bcard-cat"><span className="bcard-cat-label">Intervalli dello stile · </span>{s.category}</p>
               </div>
             </a>
           </article>
