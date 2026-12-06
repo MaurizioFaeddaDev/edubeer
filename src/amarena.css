@@ -21,6 +21,7 @@ html[data-pop-palette='amarena'] {
   .nav-badge { background: var(--accent); color: var(--on-accent); min-width: 24px; min-height: 24px; display: inline-flex; align-items: center; justify-content: center; padding: 2px 7px; font-size: 13px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
   .app:has(.main:not([data-page='styles'])) { background: var(--paper); }
   .main:not([data-page='styles']) { padding-top: 40px; }
+  .main:focus-visible { outline: none; }
   .main:not([data-page='styles']) > .page-heading { padding-top: 0; border-top: 0; }
   .main:not([data-page='styles']) h1 { color: var(--accent); font-weight: 800; font-size: clamp(32px, 4vw, 52px); line-height: 1.1; }
   .main:not([data-page='styles']), .pop-discover, .guide, .filter-drawer { --foreground: var(--reading-ink); --foreground-muted: var(--reading-muted); --foreground-faint: var(--reading-muted); color: var(--foreground); }
@@ -75,15 +76,26 @@ html[data-pop-palette='amarena'] {
   .style-preview h2 { color: var(--accent); }
   .category-heading { color: var(--foreground-muted); padding-bottom: 14px; }
   .category-heading > span, .style-code, .bjcp-code { font-variant-numeric: tabular-nums; }
-  .grid { gap: 18px; }
-  .bcard { border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-1); }
-  .bcard-main { padding: 24px 20px; height: 100%; gap: 18px; border-radius: 14px; }
-  .bcard-main:hover { background: #fcf4df; }
-  .bcard:focus-within { border-color: var(--accent); }
-  .bcard-text h3 { font-size: 22px; font-weight: 750; line-height: 1.22; overflow-wrap: anywhere; }
-  .bcard-style { margin-top: 12px; font-size: 15px; }
-  .bcard-meta { border-top: 1px solid var(--border-soft); padding-top: 12px; margin-top: 16px; color: var(--foreground); font-weight: 600; font-size: 14px; }
-  .bcard-cat { margin-top: 8px; line-height: 1.45; }
+  /* Beer cards: a coaster for the glass, a cherry name, data as pills.
+     Same offset-shadow language as the intro cards, revealed on hover/focus. */
+  .grid { gap: 20px; }
+  .bcard { border: 1.5px solid var(--border-soft); border-radius: 20px; background: var(--surface-1); transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+  .bcard:hover, .bcard:focus-within { border-color: var(--accent); box-shadow: 4px 5px 0 #ead4be; }
+  @media (prefers-reduced-motion: no-preference) { .bcard:hover { transform: translateY(-2px); } }
+  .bcard-main { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; padding: 22px 22px 20px; height: 100%; border-radius: 20px; }
+  .bcard-main:hover { background: transparent; }
+  .bcard-main:focus-visible { outline-offset: -2px; }
+  .bcard-main .glass-wrap { width: 64px !important; height: 64px !important; border-radius: 50%; background: #fbe8b5; box-shadow: inset 0 0 0 1.5px #f0d48c; }
+  .bcard-main .glass-wrap svg { width: auto; height: 50px; }
+  .bcard-text { display: flex; flex-direction: column; min-height: 100%; }
+  .bcard-cat { order: -1; margin: 2px 0 6px; font-size: 12px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--reading-muted); line-height: 1.35; }
+  .bcard-cat-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bcard-text h3 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.18; color: var(--accent); overflow-wrap: anywhere; }
+  .bcard-style { align-self: flex-start; display: inline-flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 3px 10px; border-radius: 999px; background: #fff5d6; border: 1px solid #ecdcb4; color: var(--reading-ink); font-size: 14px; line-height: 1.4; }
+  .bcard-style .bjcp-code { font-weight: 750; color: var(--accent); }
+  .bcard-meta { margin-top: auto; padding-top: 16px; border: 0; gap: 6px; color: var(--reading-ink); font-weight: 600; font-size: 13.5px; }
+  .bcard-meta > span { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); }
+  .bcard-meta:not(:has(span)) { font-weight: 400; font-style: italic; color: var(--reading-muted); }
   .catalog-pagination { padding-top: 24px; }
 
   /* Controls stay neutral until selected; pink marks a state, not a category. */
@@ -96,7 +108,10 @@ html[data-pop-palette='amarena'] {
   .active-filters { gap: 10px; }
   .searchbox, .search-pop, .ms-panel { border-radius: 12px; }
   .preview-choice { min-height: 44px; font-size: 14px; }
-  .note { background: #f2ede3; border: 1px solid var(--border-soft); border-radius: 10px; color: var(--reading-muted); max-width: none; }
+  .note { position: relative; padding-left: 52px; background: #fff5d6; border: 1px solid #ecdcb4; border-radius: 14px; color: var(--reading-ink); max-width: none; }
+  .note::before { content: 'i'; position: absolute; left: 18px; top: calc(50% - 11px); width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 13px/22px var(--font-display); text-align: center; }
+  .atlas-toolbar > p { color: var(--reading-muted); }
+  .atlas-toolbar > p b { font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: -.03em; color: var(--accent); margin-right: 4px; }
 
   /* Detail pages: plain reading columns, contained facts, generous rhythm. */
   .detail { max-width: 1180px; }
@@ -148,7 +163,9 @@ html[data-pop-palette='amarena'] {
   }
   @media (max-width: 480px) {
     .grid { grid-template-columns: 1fr; }
-    .bcard-main { padding: 22px 18px; }
+    .bcard-main { padding: 20px 18px 18px; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; }
+    .bcard-main .glass-wrap { width: 56px !important; height: 56px !important; }
+    .bcard-main .glass-wrap svg { height: 40px; }
     .style-numbers dd { font-size: 16px; }
     .detail-head, .style-detail-top .style-overview-head { flex-direction: column; }
     .style-detail-top .style-overview-head .glass-wrap { display: none; }
