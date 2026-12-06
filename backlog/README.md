@@ -8,7 +8,7 @@ La direzione vigente è **Atlante da esplorare, confronto da degustazione**: ved
 | [T-003](T-003-test-automatici-lib.md) | done | Test di dominio esistenti, ampliati dalle regressioni dell'audit |
 | [T-002](T-002-export-csv-selezioni.md) | done | CSV dell'intero risultato filtrato |
 | [T-015](T-015-toggle-filtri-mobile.md) | superseded | Il refactor colloca gli strumenti dopo l'introduzione; spaziatura mobile rifinita nell'audit |
-| [T-004](T-004-code-splitting-sezioni-estese.md) | open, misurare | Distinguere caching da lazy loading; usare `npm run test:perf` prima di cambiare architettura |
+| [T-004](T-004-code-splitting-sezioni-estese.md) | done | Testi ufficiali BJCP in chunk lazy; JS iniziale 676 → 412 KB, misurato con `npm run test:perf` |
 | [T-001](T-001-traduzione-italiana-bjcp.md) | open | Richiede traduzione revisionata; testi ufficiali inglesi mantenuti |
 | T-006–T-014 | storico | Epic e varianti visive superati dalla direzione attuale; conservati per tracciabilità |
 | T-000, T-005 | wontfix storico | Non riaprire automaticamente |
