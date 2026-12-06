@@ -60,6 +60,24 @@ test('return links retain filters, scroll and keyboard focus', async ({ page }) 
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 80);
 });
 
+test('return to catalog keeps its scroll on a slow CPU', async ({ page }) => {
+  // Scroll events fire on the next frame. On slow machines the one caused by
+  // reaching the back button lands after the hash already points at the catalog.
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+  await page.goto('/#/birre?q=pilsner');
+  const link = page.locator('.bcard-main').nth(12);
+  await link.focus();
+  const before = await page.evaluate(() => scrollY);
+  expect(before).toBeGreaterThan(0);
+  await link.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+  await page.evaluate(() => window.scrollBy(0, 40));
+  await page.getByRole('button', { name: '← Torna alle birre', exact: true }).click();
+  await expect(page).toHaveURL(/#\/birre\?q=pilsner$/);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 80);
+});
+
 test('production hides editorial links and blocks direct deep-dive URLs', async ({ page }) => {
   for (const hash of ['#/', '#/birre', '#/stili/25B']) {
     await page.goto('/' + hash);
@@ -137,8 +155,12 @@ test('searchable style filter, glossary, CSV and empty states', async ({ page })
 
 test('keyboard search, comparison limits, malformed links and missing values', async ({ page }) => {
   await page.goto('/#/');
-  await page.keyboard.press('/');
   const search = page.getByRole('combobox', { name: 'Cerca nella guida e nel catalogo' });
+  // Under load the key can arrive before the shortcut listener is attached: retry it.
+  await expect(async () => {
+    await page.keyboard.press('/');
+    await expect(search).toBeVisible({ timeout: 1000 });
+  }).toPass();
   await search.fill('German Pils'); await search.press('ArrowDown'); await search.press('Enter');
   await expect(page.getByRole('heading', { name: 'German Pils', exact: true, level: 1 })).toBeVisible();
   await page.goto('/#/confronta?stili=1A,1B,1C,1D,2A,2B');
