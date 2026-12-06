@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import logo from '../../output/branding/edubeer-pop.png';
+import logo from '../../output/branding/edubeer-pop.webp';
 import { STYLES } from '../lib/catalog';
 import { styleHref } from '../lib/routes';
 import { BeerGlass } from './BeerGlass';

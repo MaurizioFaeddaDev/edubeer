@@ -1,7 +1,9 @@
 import { MetricGlossary } from './MetricGlossary';
 import { BeerGlass } from './BeerGlass';
 import { beersOfStyle, rangeLabel, styleOfBeer } from '../lib/catalog';
-import type { BjcpBeer, BjcpStyle } from '../lib/catalog';
+import type { BjcpBeer } from '../lib/catalog';
+import { useStyleTexts } from '../lib/styleTexts';
+import type { BjcpStyleTexts } from '../lib/styleTexts';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Scheda di una birra citata dal BJCP. Il BJCP non descrive le singole birre:
@@ -10,7 +12,7 @@ import type { BjcpBeer, BjcpStyle } from '../lib/catalog';
 // viene inventato.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const SECTIONS: { key: keyof BjcpStyle; label: string }[] = [
+const SECTIONS: { key: keyof BjcpStyleTexts; label: string }[] = [
   { key: 'aroma', label: 'Aroma' },
   { key: 'appearance', label: 'Aspetto' },
   { key: 'flavor', label: 'Sapore' },
@@ -20,6 +22,29 @@ const SECTIONS: { key: keyof BjcpStyle; label: string }[] = [
   { key: 'comparison', label: 'Confronto con altri stili' },
   { key: 'ingredients', label: 'Ingredienti tipici' },
 ];
+
+/** Official BJCP sections, fetched on demand so they stay out of the initial bundle. */
+function OfficialSections({ styleId }: { styleId: string }) {
+  const state = useStyleTexts(styleId);
+  if (state.status === 'loading') return <p className="caption dim" role="status">Caricamento del testo ufficiale…</p>;
+  if (state.status === 'error') return <p className="caption dim" role="alert">Non è stato possibile caricare il testo ufficiale. Ricarica la pagina per riprovare.</p>;
+  const texts = state.texts;
+  if (!texts) return null;
+  return (
+    <div className="prose-grid">
+      {SECTIONS.map(({ key, label }) => {
+        const text = texts[key];
+        if (!text) return null;
+        return (
+          <div key={key}>
+            <h3>{label}</h3>
+            <p lang="en">{text}</p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 export function BeerPage({
   beer, onOpen, onOpenStyle, onBack,
@@ -89,18 +114,7 @@ export function BeerPage({
           Le sezioni seguenti sono riportate verbatim dalle linee guida, in inglese. È il
           documento con cui i giudici valutano lo stile.
         </p>
-        <div className="prose-grid">
-          {SECTIONS.map(({ key, label }) => {
-            const text = s[key];
-            if (typeof text !== 'string' || !text) return null;
-            return (
-              <div key={key}>
-                <h3>{label}</h3>
-                <p lang="en">{text}</p>
-              </div>
-            );
-          })}
-        </div>
+        <OfficialSections styleId={s.id} />
       </section>
 
       {siblings.length > 0 && (

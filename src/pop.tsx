@@ -5,15 +5,15 @@ import './styles.css';
 import './pop.css';
 import './pop-palettes.css';
 import './amarena.css';
-import originalLogo from '../output/branding/edubeer-pop.png';
-import pistacchioLogo from '../output/branding/edubeer-pop-pistacchio.png';
-import elettricaLogo from '../output/branding/edubeer-pop-elettrica.png';
-import pomodoroLogo from '../output/branding/edubeer-pop-pomodoro.png';
-import maltoLogo from '../output/branding/edubeer-pop-malto.png';
-import amarenaLogo from '../output/branding/edubeer-pop-amarena.png';
-import cacaoLogo from '../output/branding/edubeer-pop-cacao.png';
-import lavandaLogo from '../output/branding/edubeer-pop-lavanda.png';
-import fanzineLogo from '../output/branding/edubeer-pop-fanzine.png';
+import originalLogo from '../output/branding/edubeer-pop.webp';
+import pistacchioLogo from '../output/branding/edubeer-pop-pistacchio.webp';
+import elettricaLogo from '../output/branding/edubeer-pop-elettrica.webp';
+import pomodoroLogo from '../output/branding/edubeer-pop-pomodoro.webp';
+import maltoLogo from '../output/branding/edubeer-pop-malto.webp';
+import amarenaLogo from '../output/branding/edubeer-pop-amarena.webp';
+import cacaoLogo from '../output/branding/edubeer-pop-cacao.webp';
+import lavandaLogo from '../output/branding/edubeer-pop-lavanda.webp';
+import fanzineLogo from '../output/branding/edubeer-pop-fanzine.webp';
 
 const logos: Record<string, string> = { original: originalLogo, pistacchio: pistacchioLogo, elettrica: elettricaLogo, pomodoro: pomodoroLogo, malto: maltoLogo, amarena: amarenaLogo, cacao: cacaoLogo, lavanda: lavandaLogo, fanzine: fanzineLogo };
 
