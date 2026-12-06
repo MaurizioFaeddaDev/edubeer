@@ -31,6 +31,9 @@ export default function App({ introduction, preview = false, brandGraphic }: { i
   const returns = useRef({ catalog: parseRoute(location.hash).route.name === 'catalog' ? location.hash : '#/birre', deep: parseRoute(location.hash).route.name === 'deep' ? location.hash : '#/approfondimenti', styles: parseRoute(location.hash).route.name === 'styles' ? location.hash : '#/' });
   const positions = useRef(new Map<string, number>());
   const navigated = useRef(false);
+  // Hash of the page currently rendered. location.hash changes before React
+  // re-renders, so a scroll event in between must not overwrite the next page's position.
+  const shownHash = useRef(location.hash || '#/');
   const [searchDraft, setSearchDraft] = useState('');
   const [catalogLimits, setCatalogLimits] = useState<Record<string, number>>({});
   const catalogKey = toCatalogSearch(query);
@@ -87,12 +90,18 @@ export default function App({ introduction, preview = false, brandGraphic }: { i
 
     };
     if (parseRoute(location.hash).route.name === 'compare') applyCompareLink(parseRoute(location.hash).search);
-    const onScroll = () => positions.current.set(location.hash || '#/', window.scrollY);
+    const onScroll = () => {
+      // Filters rewrite the query via replaceState, so keep the live hash while the path matches the page shown.
+      const live = location.hash || '#/';
+      const key = live.split('?')[0] === shownHash.current.split('?')[0] ? live : shownHash.current;
+      positions.current.set(key, window.scrollY);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('hashchange', onHash);
     return () => { window.removeEventListener('hashchange', onHash); window.removeEventListener('scroll', onScroll); };
   }, []);
   useLayoutEffect(() => {
+    shownHash.current = hash;
     if (!navigated.current) return;
     const top = positions.current.get(hash) ?? 0;
     document.getElementById('main')?.focus({ preventScroll: true });
