@@ -31,6 +31,11 @@ export default function App({ introduction, preview = false, brandGraphic }: { i
   const returns = useRef({ catalog: parseRoute(location.hash).route.name === 'catalog' ? location.hash : '#/birre', deep: parseRoute(location.hash).route.name === 'deep' ? location.hash : '#/approfondimenti', styles: parseRoute(location.hash).route.name === 'styles' ? location.hash : '#/' });
   const positions = useRef(new Map<string, number>());
   const navigated = useRef(false);
+  // Hash of the page currently on screen. Scroll events are dispatched on the next
+  // frame, so by then location.hash may already point at the next route: keying
+  // positions by location.hash let a stray scroll on the detail page overwrite
+  // the saved catalog position.
+  const shownHash = useRef(hash);
   const [searchDraft, setSearchDraft] = useState('');
   const [catalogLimits, setCatalogLimits] = useState<Record<string, number>>({});
   const catalogKey = toCatalogSearch(query);
@@ -87,30 +92,34 @@ export default function App({ introduction, preview = false, brandGraphic }: { i
 
     };
     if (parseRoute(location.hash).route.name === 'compare') applyCompareLink(parseRoute(location.hash).search);
-    const onScroll = () => positions.current.set(location.hash || '#/', window.scrollY);
+    const onScroll = () => positions.current.set(shownHash.current, window.scrollY);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('hashchange', onHash);
     return () => { window.removeEventListener('hashchange', onHash); window.removeEventListener('scroll', onScroll); };
   }, []);
   useLayoutEffect(() => {
+    shownHash.current = hash;
     if (!navigated.current) return;
     const top = positions.current.get(hash) ?? 0;
     document.getElementById('main')?.focus({ preventScroll: true });
     window.scrollTo({ top, behavior: 'instant' });
   }, [hash]);
+  // In-place URL updates (filters, search) keep the page on screen, so scroll
+  // positions must follow the new hash too.
+  const replaceHash = (next: string) => { history.replaceState(null, '', next); shownHash.current = next; };
   const updateDeepText = (text: string) => {
     setDeepText(text);
     const params = new URLSearchParams(); if (text.trim()) params.set('q', text.trim());
     const next = `#/approfondimenti${params.size ? `?${params}` : ''}`;
-    returns.current.deep = next; history.replaceState(null, '', next);
+    returns.current.deep = next; replaceHash(next);
   };
   const updateCatalog = (next: CatalogQuery) => {
     setQuery(next);
-    if (parseRoute(location.hash).route.name === 'catalog') { returns.current.catalog = `#/birre${toCatalogSearch(next)}`; history.replaceState(null, '', returns.current.catalog); }
+    if (parseRoute(location.hash).route.name === 'catalog') { returns.current.catalog = `#/birre${toCatalogSearch(next)}`; replaceHash(returns.current.catalog); }
   };
   const updateStyles = (next: StyleQuery) => {
     setStyleQuery(next);
-    if (parseRoute(location.hash).route.name === 'styles') { returns.current.styles = `#/${toStyleSearch(next)}`; history.replaceState(null, '', returns.current.styles); }
+    if (parseRoute(location.hash).route.name === 'styles') { returns.current.styles = `#/${toStyleSearch(next)}`; replaceHash(returns.current.styles); }
   };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
