@@ -47,9 +47,11 @@ node scripts/sync-data.mjs percorso/birramon
 
 ## Identità visiva
 
-Atlante da esplorare con confronto da degustazione: porcellana, testo bruno, accento petrolio, Source Serif 4 per i titoli e Source Sans 3 per la consultazione. Bicchieri SVG e scale SRM collegano l'identità al contenuto.
+La homepage pubblica usa il tema **Amarena & burro**: un'apertura pop su fondo burro (`#fff5d6`) con amarena (`#7b193d`) per titoli, link, selezioni e azioni, girasole (`#f5ba42`) e malva (`#e4aed0`) come accenti. Sotto l'apertura le superfici di lettura tornano calme: carta neutra, inchiostro bruno, bordi sottili e amarena riservata a gerarchia e stati. Titoli in Archivo (pesante, famiglia locale `Archivo Pop`), testi e dati in Source Sans 3. Bicchieri SVG arrotondati con il vero colore SRM e microanimazioni che rispettano il movimento ridotto; logo coordinato in `output/branding/edubeer-pop-amarena.png`.
 
-`src/tokens.css` è la fonte locale autonoma. La precedente sincronizzazione dei token da maistru-craft è stata rimossa per impedire sovrascritture del tema. `DESIGN.md` descrive il sistema finale; `PRODUCT.md` registra pubblico e vincoli del prodotto. Font WOFF2 latini self-hosted; licenze OFL incluse in `src/assets/`.
+Il tema è uno strato sopra la stessa app: `src/main.tsx` monta `PopTemplate`, che avvolge `App` con logo, apertura e bicchieri pop. I token di base sono in `src/tokens.css`, la struttura pop in `src/pop.css`, la palette in `src/pop-palettes.css` e le rifiniture Amarena in `src/amarena.css` (limitate a `html[data-pop-palette='amarena']`). `DESIGN.md` descrive il sistema; `PRODUCT.md` registra pubblico e vincoli del prodotto. Font WOFF2 latini self-hosted; licenze OFL incluse in `src/assets/`.
+
+La versione precedente («porcellana e petrolio», Source Serif 4, tema chiaro/scuro) resta pubblicata in `/original.html`. In sviluppo `/pop.html` è il laboratorio che confronta le nove palette studiate; non entra nella build.
 
 ## URL
 
@@ -73,6 +75,8 @@ Gli ID delle birre e degli approfondimenti derivano dal corpus. I filtri cambian
 ## Struttura
 
 ```text
+src/main.tsx                  entry pubblica: tema Amarena & burro
+src/legacy.tsx                entry di original.html (versione precedente)
 src/App.tsx                   shell, navigazione e stato delle query
 src/lib/routes.ts             parsing e link delle route
 src/lib/catalog.ts            catalogo e filtri birre
@@ -84,11 +88,16 @@ src/ui/StyleGuide.tsx          elenco e anteprima
 src/ui/StylePage.tsx           scheda stile
 src/ui/StyleElements.tsx       numeri, scala SRM e selezione confronto
 src/ui/CompareView.tsx         confronto e ricerca interna
+src/ui/PopTemplate.tsx         involucro del tema e animazioni dei bicchieri
+src/ui/PopIntroduction.tsx     apertura della homepage
 src/ui/charts/                intervalli e radar
 src/ui/                       catalogo, schede, ricerca e filtri
 src/data/                     dataset e provenienza
 src/styles.css                layout, componenti e responsive
-src/tokens.css                token autonomi
+src/tokens.css                token di base
+src/pop.css                   struttura pop: header, apertura, card
+src/pop-palettes.css          le nove palette del laboratorio
+src/amarena.css               rifiniture del tema Amarena & burro
 ```
 
 ## Verifica
@@ -97,7 +106,7 @@ src/tokens.css                token autonomi
 
 Il refactor è verificato anche in Chrome headless: guida, schede, ricerca da tastiera, filtri e ricarica URL, CSV, confronto e limite di cinque stili, percorsi tra stili/birre/approfondimenti, stati vuoti e indirizzi malformati. Controlli responsive a 1440, 1024, 390 e 320 px. Evidenze locali non versionate in `.impeccable/review/`.
 
-La configurazione di deploy statico è in `vercel.json`. Il refactor non pubblica automaticamente il sito.
+La configurazione di deploy statico è in `vercel.json`; Vercel pubblica automaticamente ogni push su `main`.
 
 
 ## Verifica dell'audit
@@ -121,8 +130,3 @@ Il ritorno alle liste conserva query e posizione durante la navigazione nella st
 Le definizioni di ABV, IBU, SRM, OG e FG sono disponibili accanto ai numeri. Le relazioni fra approfondimenti e BJCP sono esplicitamente presentate come stili correlati, senza scegliere arbitrariamente un unico codice.
 
 Il catalogo mostra 60 birre alla volta. «Mostra altre» aggiunge il gruppo successivo e porta il focus alla prima nuova voce; tornando dalla scheda resta visibile quanto già caricato. Ricerca, conteggi e CSV riguardano sempre tutte le birre corrispondenti.
-
-
-## Template Amarena & burro
-
-La homepage pubblica usa il template Amarena & burro con logo coordinato, bicchieri SVG e microanimazioni rispettose del movimento ridotto. La versione precedente resta disponibile in `/original.html`. In sviluppo `/pop.html` permette il confronto fra le nove palette. `npm run build` genera entrambe le pagine pubbliche; il laboratorio cromatico non entra nella build.
