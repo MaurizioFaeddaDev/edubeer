@@ -11,7 +11,7 @@ import type { BeerSpecies } from '../../data/types';
 // ─────────────────────────────────────────────────────────────────────────────
 
 describe('beer — corpus delle trenta schede', () => {
-  it('espone esattamente le 30 specie del BeerDex', () => {
+  it('espone esattamente le 30 schede di approfondimento', () => {
     expect(SPECIES).toHaveLength(30);
     expect(ALL).toHaveLength(30);
     expect(new Set(ALL.map((s) => s.id)).size).toBe(30);

@@ -50,9 +50,9 @@ usa più `--bg-0`, `--ink`, `--amber`, `--line`, `--green`. I valori vivono in
   **Mai modificare a mano**: si cambia lo script e si rigenera.
 - `scripts/bjcp_blurbs.py` — blurb italiani scritti a mano (chiave = codice ufficiale
   o nome per gli stili storici non numerati).
-- `src/data/{types,styles,beers}.ts`, `source.json` — **sincronizzati** da
-  `../birramon` (BIRRAMON — Rosso Malto) via `npm run sync-data`. Mai modificare a mano.
-- Approfondimenti: 30 schede verificate birra per birra, condivise con BIRRAMON.
+- `src/data/{types,styles,beers}.ts` — approfondimenti curati in questo repository
+  (fonte di verità unica): si modificano a mano, con dati verificati su fonti citabili.
+- Approfondimenti: 30 schede verificate birra per birra.
 
 ## Comandi di verification (conventions/VERIFICATION.md)
 

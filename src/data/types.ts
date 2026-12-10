@@ -1,14 +1,13 @@
-// ⚠ FILE GENERATO — non modificare qui.
-// Sincronizzato da birramon/src/data/ con: npm run sync-data
+// Tipi di dominio degli approfondimenti EduBeer. Si modifica qui.
 
 // ─────────────────────────────────────────────────────────────────────────────
-// BIRRAMON — Tipi di dominio
+// Tipi di dominio
 // Il modello è volutamente "data-driven": nessuna tabella di efficacia hard-coded.
 // La "type chart" EMERGE dai profili reali delle birre (assi sensoriali BJCP-style),
 // così ogni moltiplicatore ha una giustificazione sensoriale vera.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** I nove assi del profilo sensoriale. Sono i "tipi" di Birramon. */
+/** I nove assi del profilo sensoriale. */
 export type Axis =
   | 'malt'   // Maltosità — pane, biscotto, crosta
   | 'hop'    // Luppolo — agrumato, resinoso, erbaceo, tropicale
@@ -91,7 +90,7 @@ export interface Descriptor {
   miss: string;
   /** Frase quando è perfettamente centrato. */
   hit: string;
-  /** Spiegazione divulgativa mostrata nel BeerDex / dopo il match. */
+  /** Spiegazione divulgativa mostrata nella scheda. */
   why: string;
 }
 
@@ -110,7 +109,7 @@ export interface BeerSpecies {
   srm: number;
   profile: Profile;
   baseStats: BeerStats;
-  /** Storia reale: è il cuore divulgativo del BeerDex. */
+  /** Storia reale: è il cuore divulgativo della scheda. */
   history: string;
   /** Abbinamento gastronomico consigliato. */
   pairing: string;
@@ -142,7 +141,7 @@ export interface BeerInstance {
   palato: number;    // HP attuale
   maxPalato: number;
   moves: { id: string; pp: number; maxPp: number }[];
-  /** Asse "svelato" — nel BeerDex: quanto hai studiato questa specie. */
+  /** Asse "svelato" — quanto è stata approfondita questa scheda. */
   dexSeen: boolean;
   dexCaught: boolean;
 }
