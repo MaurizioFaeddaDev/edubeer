@@ -1,6 +1,6 @@
 # EduBeer
 
-Atlante consultabile della birra, per appassionati curiosi e degustatori. **116 stili BJCP 2021, 613 birre citate come esempi e 30 approfondimenti curati.**
+Atlante consultabile della birra, per appassionati curiosi e degustatori. **116 stili BJCP 2021, 631 birre citate come esempi e 30 approfondimenti curati.**
 
 ## Avvio
 

@@ -16,7 +16,7 @@ Web app in italiano per consultare informazioni sulle birre e sugli stili, esplo
 
 ## Capabilities and Constraints
 
-- Il repository contiene 116 stili BJCP 2021, 613 birre citate come esempi e 30 approfondimenti curati.
+- Il repository contiene 116 stili BJCP 2021, 631 birre citate come esempi e 30 approfondimenti curati.
 - Sezioni esistenti: Stili (homepage), Confronta, Birre e Approfondimenti.
 - Ricerca globale, filtri con stato nell'URL, esportazione CSV e confronto persistente di 2–5 stili.
 - I valori BJCP appartengono agli stili: non attribuirli alle singole birre. Gli approfondimenti contengono invece dati per birra.

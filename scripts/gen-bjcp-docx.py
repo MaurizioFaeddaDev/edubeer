@@ -52,6 +52,10 @@ FIELD_KEY = {
 CAT_RE = re.compile(r'^(\d+)\.\s+([A-Z].{2,70})$')
 STY_RE = re.compile(r'^(\d+[A-Z])\.\s+([A-Z].{2,80})$')
 HIST_RE = re.compile(r'^Historical Beer:\s+(.+)$')
+# 21B is an umbrella with one full sub-description per type ("Specialty IPA:
+# Belgian IPA", ...). Inside those blocks only the commercial examples are
+# kept; every other field and the vitals belong to the umbrella text.
+SUBTYPE_RE = re.compile(r'^(\d+[A-Z]\.\s+)?Specialty IPA:\s+\S')
 
 
 def is_label(p):
@@ -100,6 +104,7 @@ def styles_and_beers():
                 fields = OrderedDict()
                 vitals = []
                 current = None
+                in_subtype = False
                 j = i + 1
                 while j < len(PARAS):
                     q = PARAS[j]
@@ -109,12 +114,27 @@ def styles_and_beers():
                         break
                     if category_at(j):
                         break
+                    if SUBTYPE_RE.match(q):
+                        in_subtype = True
+                        current = None
+                        j += 1
+                        continue
+                    if q.startswith('Vital Statistics') and (in_subtype or vitals):
+                        # Only the first vitals block counts (see SUBTYPE_RE).
+                        current = None
+                        j += 1
+                        while j < len(PARAS) and not is_label(PARAS[j]) \
+                                and not HIST_RE.match(PARAS[j]) and not STY_RE.match(PARAS[j]) \
+                                and not SUBTYPE_RE.match(PARAS[j]):
+                            j += 1
+                        continue
                     if q.startswith('Vital Statistics'):
                         current = None
                         vitals.append(q)
                         j += 1
                         while j < len(PARAS) and not is_label(PARAS[j]) \
-                                and not HIST_RE.match(PARAS[j]) and not STY_RE.match(PARAS[j]):
+                                and not HIST_RE.match(PARAS[j]) and not STY_RE.match(PARAS[j]) \
+                                and not SUBTYPE_RE.match(PARAS[j]):
                             vitals.append(PARAS[j])
                             j += 1
                         continue
@@ -124,8 +144,18 @@ def styles_and_beers():
                             matched = l
                             break
                     if matched:
-                        current = FIELD_KEY[matched]
-                        fields[current] = q[len(matched) + 1:].strip()
+                        key = FIELD_KEY[matched]
+                        body = q[len(matched) + 1:].strip()
+                        if key == 'examples' and key in fields:
+                            # Sub-types add their examples to the umbrella's.
+                            current = key
+                            fields[key] = (fields[key] + ', ' + body).strip(', ')
+                        elif in_subtype or key in fields:
+                            # Never let a sub-type overwrite the umbrella text.
+                            current = None
+                        else:
+                            current = key
+                            fields[key] = body
                     elif current:
                         fields[current] = (fields.get(current, '') + ' ' + q).strip()
                     j += 1
@@ -148,6 +178,18 @@ def rng(text, key):
     if not m:
         return None
     return (float(m.group(1)), float(m.group(2)))
+
+
+# Styles whose "Vital Statistics" line the regex cannot read on its own.
+# 21B: "Vital Statistics: vary by type" + strength classes (Session 3.0–5.0%,
+#      Standard 5.0–7.5%, Double 7.5–10.0%): the first ABV match was the
+#      session class, and OG/FG/IBU/SRM came from the Belgian IPA sub-type.
+# 25B: ABV is listed as table 3.5–5.0 / standard 5.0–7.0 / super 7.0–9.5,
+#      while OG/FG are given for the standard strength only: keep it coherent.
+VITALS_OVERRIDE = {
+    '21B': {'color': None, 'abv': None, 'ibu': None, 'og': None, 'fg': None},
+    '25B': {'abv': (5.0, 7.0)},
+}
 
 
 def srm_mid(color):
@@ -231,6 +273,12 @@ for st in raw:
     ibu = rng(st['vitals'], 'IBUs') or rng(st['vitals'], 'IBU')
     og = rng(st['vitals'], 'OG')
     fg = rng(st['vitals'], 'FG')
+    ov = VITALS_OVERRIDE.get(code, {})
+    color = ov.get('color', color)
+    abv = ov.get('abv', abv)
+    ibu = ov.get('ibu', ibu)
+    og = ov.get('og', og)
+    fg = ov.get('fg', fg)
     blurb_key = f'Historical Beer: {name}' if historical else code
     blurb = BLURBS.get(blurb_key) or BLURBS.get(name) or BLURBS.get(code)
     if not blurb:

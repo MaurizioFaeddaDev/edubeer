@@ -138,13 +138,13 @@ test('searchable style filter, glossary, CSV and empty states', async ({ page })
   await page.getByRole('combobox', { name: 'Cerca nella guida e nel catalogo' }).press('Escape');
   await page.getByRole('button', { name: 'Azzera i filtri', exact: true }).click();
   await expect(page.locator('.bcard')).toHaveCount(60);
-  await expect(page.locator('.catalog-pagination')).toContainText('60 di 613');
+  await expect(page.locator('.catalog-pagination')).toContainText('60 di 631');
   const fullDownloadPromise = page.waitForEvent('download');
   await page.getByRole('button', { name: /CSV/ }).click();
   const stream = await (await fullDownloadPromise).createReadStream();
   const chunks: Buffer[] = [];
   for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
-  expect(Buffer.concat(chunks).toString('utf8').split('\r\n')).toHaveLength(614);
+  expect(Buffer.concat(chunks).toString('utf8').split('\r\n')).toHaveLength(632);
   await page.getByRole('button', { name: 'Mostra altre 60 birre' }).click();
   await expect(page.locator('.bcard')).toHaveCount(120);
   await expect(page.locator('.bcard-main').nth(60)).toBeFocused();

@@ -146,9 +146,9 @@ describe('csv — header esatti', () => {
 });
 
 describe('csv — conteggi sacri (dati reali)', () => {
-  it('esporta 613 birre più l header', () => {
+  it('esporta 631 birre più l header', () => {
     const rows = parseCsv(beersCsv(searchBeers(EMPTY_CATALOG)));
-    expect(rows).toHaveLength(614);
+    expect(rows).toHaveLength(632);
   });
 
   it('esporta 116 stili più l header', () => {
