@@ -1,10 +1,10 @@
-// ⚠ FILE GENERATO — non modificare qui.
-// Sincronizzato da birramon/src/data/ con: npm run sync-data
+// Approfondimenti EduBeer: le 30 schede curate. Questo file è la fonte di
+// verità: si modifica qui, verificando ogni dato su fonti citabili.
 
 import type { BeerSpecies, Glass, Profile } from './types';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// IL BEERDEX
+// GLI APPROFONDIMENTI
 //
 // Ogni scheda ha storia, abbinamento e una "nota da esperto". Il tono è ironico
 // ma i fatti sono reali e datati: l'obiettivo è che un birraio legga una scheda

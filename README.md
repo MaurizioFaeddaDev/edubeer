@@ -38,12 +38,7 @@ python scripts/gen-bjcp-docx.py percorso/2021_Guidelines_Beer_1.25.docx
 
 Le sintesi italiane sono in `scripts/bjcp_blurbs.py`. I testi ufficiali in `src/data/bjcp-texts.ts` restano verbatim in inglese; il modulo è caricato a parte (import dinamico in `src/lib/styleTexts.ts`) solo dalle schede, così non pesa sul bundle iniziale. Non modificare manualmente i dataset generati.
 
-Gli approfondimenti sono sincronizzabili dal progetto BIRRAMON:
-
-```sh
-npm run sync-data
-node scripts/sync-data.mjs percorso/birramon
-```
+Gli approfondimenti (`src/data/beers.ts`, `src/data/styles.ts`, `src/data/types.ts`) sono curati direttamente in questo repository: si modificano a mano, verificando ogni dato su fonti citabili.
 
 ## Identità visiva
 

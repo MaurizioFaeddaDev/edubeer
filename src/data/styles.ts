@@ -1,5 +1,5 @@
-// ⚠ FILE GENERATO — non modificare qui.
-// Sincronizzato da birramon/src/data/ con: npm run sync-data
+// Stili degli approfondimenti EduBeer. Questo file è la fonte di verità:
+// si modifica qui.
 
 import type { BeerStyle, BeerStyleId } from './types';
 
