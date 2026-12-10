@@ -45,15 +45,15 @@ describe('catalog — insieme dei dati (fonti sacre)', () => {
     expect(numbered.length + historical.length).toBe(116);
   });
 
-  it('espone 613 birre, tutte agganciate a uno stile esistente', () => {
-    expect(ALL_BEERS).toHaveLength(613);
-    expect(BEER_BY_ID.size).toBe(613);
+  it('espone 631 birre, tutte agganciate a uno stile esistente', () => {
+    expect(ALL_BEERS).toHaveLength(631);
+    expect(BEER_BY_ID.size).toBe(631);
     expect(ALL_BEERS.every((b) => styleOfBeer(b) != null)).toBe(true);
   });
 
   it('indicizza le birre per stile senza perderne nessuna', () => {
     const total = [...BEERS_BY_STYLE.values()].reduce((n, arr) => n + arr.length, 0);
-    expect(total).toBe(613);
+    expect(total).toBe(631);
     expect(ALL_BEERS.every((b) => beersOfStyle(b.styleId).includes(b))).toBe(true);
   });
 
@@ -184,15 +184,15 @@ describe('catalog — matchesBeer', () => {
 });
 
 describe('catalog — searchBeers', () => {
-  it('la query vuota restituisce l intero catalogo (613 birre, 116 stili)', () => {
-    expect(searchBeers(EMPTY_CATALOG)).toHaveLength(613);
+  it('la query vuota restituisce l intero catalogo (631 birre, 116 stili)', () => {
+    expect(searchBeers(EMPTY_CATALOG)).toHaveLength(631);
     expect(STYLES).toHaveLength(116);
   });
 
   it('non altera i conteggi attesi quando filtra', () => {
     const only15B = searchBeers({ ...EMPTY_CATALOG, styles: ['15B'] });
     expect(only15B.length).toBeGreaterThan(0);
-    expect(only15B.length).toBeLessThan(613);
+    expect(only15B.length).toBeLessThan(631);
     expect(only15B.every((b) => b.styleId === '15B')).toBe(true);
   });
 

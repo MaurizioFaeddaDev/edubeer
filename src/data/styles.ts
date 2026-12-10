@@ -15,7 +15,7 @@ export const STYLES: Record<BeerStyleId, BeerStyle> = {
   },
   helles: {
     id: 'helles', name: 'Helles', family: 'Lager', srm: 5,
-    blurb: 'La risposta bavarese alla Pilsner: stessa chiarezza, ma il maltosità vince sull\'amaro. Pane, miele leggero, finale morbido. Monaco, 1894.',
+    blurb: 'La risposta bavarese alla Pilsner: stessa chiarezza, ma la maltosità vince sull\'amaro. Pane, miele leggero, finale morbido. Monaco, 1894.',
   },
   marzen: {
     id: 'marzen', name: 'Märzen', family: 'Lager', srm: 12,
@@ -47,15 +47,15 @@ export const STYLES: Record<BeerStyleId, BeerStyle> = {
   },
   berliner: {
     id: 'berliner', name: 'Berliner Weisse', family: 'Ale', srm: 3,
-    blurb: 'Grano e lievito lattico: acidità fresca, bassa gradazione, altissima bevibilità. I berlinesi la bevono con sciroppo di lampone (rot) o aspersio (grün). Napoleone la chiamò "lo champagne del nord".',
+    blurb: 'Grano e lievito lattico: acidità fresca, bassa gradazione, altissima bevibilità. I berlinesi la bevono con sciroppo di lampone (rot) o di asperula (grün). Le truppe di Napoleone la chiamarono "lo champagne del nord".',
   },
   lambic: {
     id: 'lambic', name: 'Lambic', family: 'Fermentazione spontanea', srm: 8,
-    blurb: 'Solo nella valle della Senna, intorno a Bruxelles. Nessun lievito aggiunto: il mosto raffredda in notte in bacili aperti (coolship) e fermenta con Brettanomyces e batteri lattici. Acidità, funk, complessità selvatica.',
+    blurb: 'Solo nella valle della Senna, intorno a Bruxelles. Nessun lievito aggiunto: il mosto raffredda di notte in bacili aperti (coolship) e fermenta con i lieviti e i batteri dell\'ambiente (Brettanomyces, Pediococcus, Lactobacillus). Acidità, funk, complessità selvatica.',
   },
   gueuze: {
     id: 'gueuze', name: 'Gueuze', family: 'Fermentazione spontanea', srm: 9,
-    blurb: 'Taglio di lambic di 1, 2 e 3 anni, rifermentato in bottiglia. La "champagne di Bruxelles": secca, acidissima, funk, con una carbonazione finissima e persistente.',
+    blurb: 'Taglio di lambic di 1, 2 e 3 anni, rifermentato in bottiglia. Lo "champagne di Bruxelles": secca, acidissima, funk, con una carbonazione finissima e persistente.',
   },
   'pale-ale': {
     id: 'pale-ale', name: 'Pale Ale', family: 'Ale', srm: 7,
@@ -63,7 +63,7 @@ export const STYLES: Record<BeerStyleId, BeerStyle> = {
   },
   bitter: {
     id: 'bitter', name: 'Bitter', family: 'Ale', srm: 10,
-    blurb: 'Il nome è un falso amico: la Bitter inglese è poco amara e molto beverina, servita a 11-13 °C dalla cask. Amaro erbaceo di luppoli inglesi (Goldings, Fuggles), finale secco.',
+    blurb: 'Più luppolata delle mild con cui conviveva, da qui il nome, ma con amaro moderato e molto beverina, servita a 11-13 °C dalla cask. Amaro erbaceo di luppoli inglesi (Goldings, Fuggles), finale secco.',
   },
   amber: {
     id: 'amber', name: 'Amber Ale', family: 'Ale', srm: 13,
@@ -71,7 +71,7 @@ export const STYLES: Record<BeerStyleId, BeerStyle> = {
   },
   ipa: {
     id: 'ipa', name: 'IPA', family: 'Ale', srm: 9,
-    blurb: 'Nata per resistere al viaggio: nel Settecento i birrai di Burton upon Trent aumentavano luppolo e gradazione per esportare in India. Oggi è un\'idea più che uno stile: luppolo dominante, amaro deciso, finale asciutto.',
+    blurb: 'Nata come pale ale londinese da conservazione, spedita in India dalla fine del Settecento; dal 1823 i birrai di Burton upon Trent la rifecero con la loro acqua ricca di solfati. Oggi è un\'idea più che uno stile: luppolo dominante, amaro deciso, finale asciutto.',
   },
   'neipa': {
     id: 'neipa', name: 'New England IPA', family: 'Ale', srm: 5,
@@ -95,11 +95,11 @@ export const STYLES: Record<BeerStyleId, BeerStyle> = {
   },
   'strong-golden': {
     id: 'strong-golden', name: 'Belgian Strong Golden', family: 'Ale', srm: 5,
-    blurb: 'Chiara, dorata, insidiosa. Zucchero candito per alleggerire il corpo e alzare l\'ABV; lievito belga che spinge su pera e pepe. Duvel è il riferimento dal 1871.',
+    blurb: 'Chiara, dorata, insidiosa. Zucchero candito per alleggerire il corpo e alzare l\'ABV; lievito belga che spinge su pera e pepe. Duvel (1923, dorata dal 1970) è il riferimento.',
   },
   dubbel: {
     id: 'dubbel', name: 'Dubbel', family: 'Trappista', srm: 18,
-    blurb: 'Ambrata bruna, maltata, con zucchero candito scuro. Uvetta, prugna, caramello. Le birre trappiste prendono il nome dal numero di "cruches" segnate sulla botte: dubbel, tripel, quadrupel.',
+    blurb: 'Ambrata bruna, maltata, con zucchero candito scuro. Uvetta, prugna, caramello. Dubbel, tripel e quadrupel indicano forze crescenti: la storia delle croci segnate sulle botti è una leggenda.',
   },
   tripel: {
     id: 'tripel', name: 'Tripel', family: 'Trappista', srm: 6,
@@ -111,7 +111,7 @@ export const STYLES: Record<BeerStyleId, BeerStyle> = {
   },
   rauchbier: {
     id: 'rauchbier', name: 'Rauchbier', family: 'Lager', srm: 20,
-    blurb: 'Bamberga, Franconia. Il malto è essiccato su fuoco di faggio: la birra sa di speck, affumicato, legno. Un tempo TUTTE le birre sapevano così — la Rauchbier è un fossile vivente della Rivoluzione Industriale.',
+    blurb: 'Bamberga, Franconia. Il malto è essiccato su fuoco di faggio: la birra sa di speck, affumicato, legno. Un tempo molte birre sapevano di fumo: la Rauchbier è un fossile vivente dell\'epoca prima dei forni ad aria indiretta.',
   },
   barleywine: {
     id: 'barleywine', name: 'Barleywine', family: 'Ale', srm: 20,

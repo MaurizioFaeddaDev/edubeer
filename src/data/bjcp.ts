@@ -51,21 +51,21 @@ export const BJCP_STYLES: BjcpStyle[] = [
     categoryId: "1", category: "Standard American Beer", family: "Speciale",
     srm: 3.5, color: [2, 5],
     abv: [4.2, 5.6], ibu: [8, 20], og: [1.042, 1.055], fg: [1.006, 1.012],
-    blurb: "Ale americana chiara brassata con lievito da lager o a fermentazione mista: pulita, secca, molto gasata. Il nome non significa «cremosa»: è un'ale che imita la lager, nata nello stato di New York prima del Proibizionismo.",
+    blurb: "Ale americana chiara brassata con lievito da lager o a fermentazione mista: pulita, secca, molto gasata. Il nome non significa «cremosa»: è un'ale che imita la lager, nata nella seconda metà dell'Ottocento nel Nord-Est degli Stati Uniti per competere con le lager.",
   },
   {
     id: "1D", code: "1D", name: "American Wheat Beer",
     categoryId: "1", category: "Standard American Beer", family: "Speciale",
     srm: 4.5, color: [3, 6],
     abv: [4, 5.5], ibu: [15, 30], og: [1.04, 1.055], fg: [1.008, 1.013],
-    blurb: "Birra di frumento americana dal lievito neutro: niente banana né chiodi di garofano. Anchor la produce dal 1984; è il ponte fra la Weissbier bavarese e la sensibilità americana del luppolo.",
+    blurb: "Birra di frumento americana dal lievito neutro: niente banana né chiodi di garofano. Anchor l'ha introdotta nel 1984 e Widmer l'ha resa popolare; è il ponte fra la Weissbier bavarese e la sensibilità americana del luppolo.",
   },
   {
     id: "2A", code: "2A", name: "International Pale Lager",
     categoryId: "2", category: "International Lager", family: "Lager",
     srm: 4, color: [2, 6],
     abv: [4.5, 6], ibu: [18, 25], og: [1.042, 1.05], fg: [1.008, 1.012],
-    blurb: "Lager chiara internazionale, ben attenuata e senza spigoli, spesso prodotta con adjunzioni. Raccoglie le lager commerciali esportate: competenti, dissetanti, dimenticabili.",
+    blurb: "Lager chiara internazionale, ben attenuata e senza spigoli, spesso prodotta con succedanei come mais o riso. Raccoglie le lager commerciali esportate: competenti, dissetanti, dimenticabili.",
   },
   {
     id: "2B", code: "2B", name: "International Amber Lager",
@@ -142,7 +142,7 @@ export const BJCP_STYLES: BjcpStyle[] = [
     categoryId: "5", category: "Pale Bitter European Beer", family: "Ale",
     srm: 4.2, color: [3.5, 5],
     abv: [4.4, 5.2], ibu: [18, 30], og: [1.044, 1.05], fg: [1.007, 1.011],
-    blurb: "Ale di Colonia, chiara e brillante, con equilibrio delicato fra malto, frutta e luppolo e finale morbido. Si serve in un cilindro da 0,2 litri (Stange) e solo a Colonia può chiamarsi così.",
+    blurb: "Ale di Colonia, chiara e brillante, con equilibrio delicato fra malto, frutta e luppolo e finale morbido. Si serve in un cilindro da 0,2 litri (Stange) e solo i birrifici dell'area di Colonia possono chiamarla così.",
   },
   {
     id: "5C", code: "5C", name: "German Helles Exportbier",
@@ -170,7 +170,7 @@ export const BJCP_STYLES: BjcpStyle[] = [
     categoryId: "6", category: "Amber Malty European Lager", family: "Lager",
     srm: 17, color: [12, 22],
     abv: [4.8, 6], ibu: [20, 30], og: [1.05, 1.057], fg: [1.012, 1.016],
-    blurb: "Lager ambrata affumicata con legno di faggio, dal profilo Märzen arricchito di fumo. A Bamberga si beve con lo Schlenkerla: l'affumicato è il punto, non un difetto.",
+    blurb: "Lager ambrata affumicata con legno di faggio, dal profilo Märzen arricchito di fumo. A Bamberga il riferimento è la Schlenkerla: l'affumicato è il punto, non un difetto.",
   },
   {
     id: "6C", code: "6C", name: "Dunkles Bock",
@@ -184,7 +184,7 @@ export const BJCP_STYLES: BjcpStyle[] = [
     categoryId: "7", category: "Amber Bitter European Beer", family: "Lager",
     srm: 12, color: [9, 15],
     abv: [4.7, 5.5], ibu: [18, 30], og: [1.048, 1.055], fg: [1.01, 1.014],
-    blurb: "Lager ambrata continentale di forza media, maltata e tostata con eleganza, dall'amaro moderato e finale asciutto. Nata a Vienna nel 1841, è emigrata in Messico dove è diventata la Negra Modelo.",
+    blurb: "Lager ambrata continentale di forza media, maltata e tostata con eleganza, dall'amaro moderato e finale asciutto. Nata a Vienna nel 1841, a fine Ottocento è emigrata in Messico con birrai austriaci come Santiago Graf.",
   },
   {
     id: "7B", code: "7B", name: "Altbier",
@@ -198,7 +198,7 @@ export const BJCP_STYLES: BjcpStyle[] = [
     categoryId: "8", category: "Dark European Lager", family: "Lager",
     srm: 22.5, color: [17, 28],
     abv: [4.5, 5.6], ibu: [18, 28], og: [1.048, 1.056], fg: [1.01, 1.016],
-    blurb: "Lager scura bavarese, profondamente tostata e di pane, senza note bruciate. È l'opposto della Schwarzbier: qui conta la crosta di pane, non il caffè.",
+    blurb: "Lager scura bavarese, profondamente maltata, di pane e crosta di pane, senza note tostate o bruciate. È l'opposto della Schwarzbier: qui conta la crosta di pane, non il caffè.",
   },
   {
     id: "8B", code: "8B", name: "Schwarzbier",
@@ -282,7 +282,7 @@ export const BJCP_STYLES: BjcpStyle[] = [
     categoryId: "12", category: "Pale Commonwealth Beer", family: "Ale",
     srm: 5.5, color: [4, 7],
     abv: [4.5, 6], ibu: [20, 35], og: [1.038, 1.05], fg: [1.004, 1.006],
-    blurb: "Ale australiana chiara e molto gasata, dal corpo pieno ma finale asciutto. Coopers la produce dal 1862: luppolo terroso e frutta a nocciolo per un clima caldo.",
+    blurb: "Ale australiana chiara e molto gasata, dal corpo medio-pieno ma finale asciutto. Coopers la produce dal 1862: luppolo terroso e frutta a nocciolo per un clima caldo.",
   },
   {
     id: "12C", code: "12C", name: "English IPA",
@@ -366,7 +366,7 @@ export const BJCP_STYLES: BjcpStyle[] = [
     categoryId: "16", category: "Dark British Beer", family: "Ale",
     srm: 31, color: [22, 40],
     abv: [4.2, 5.9], ibu: [25, 40], og: [1.045, 1.065], fg: [1.01, 1.018],
-    blurb: "Stout scura e tostata con avena, che aggiunge corpo e una morbidezza setosa. L'avena non dà sapore: dà texture.",
+    blurb: "Stout scura e tostata con avena, che aggiunge corpo e una morbidezza setosa. L'avena dà soprattutto texture, più un leggero sapore di nocciola e cereale.",
   },
   {
     id: "16C", code: "16C", name: "Tropical Stout",
@@ -436,7 +436,7 @@ export const BJCP_STYLES: BjcpStyle[] = [
     categoryId: "19", category: "Amber and Brown American Beer", family: "Lager",
     srm: 11.5, color: [9, 14],
     abv: [4.5, 5.5], ibu: [30, 45], og: [1.048, 1.054], fg: [1.011, 1.014],
-    blurb: "Birra ambrata e tostata, fermentata con lievito da lager a temperatura alta. Lo steam beer di San Francisco: Anchor la produce dal 1896.",
+    blurb: "Birra ambrata e tostata, fermentata con lievito da lager a temperatura alta. È lo steam beer di San Francisco dell'epoca della corsa all'oro; le versioni moderne discendono dal rilancio di Anchor negli anni Settanta.",
   },
   {
     id: "19C", code: "19C", name: "American Brown Ale",
@@ -476,9 +476,9 @@ export const BJCP_STYLES: BjcpStyle[] = [
   {
     id: "21B", code: "21B", name: "Specialty IPA",
     categoryId: "21", category: "IPA", family: "Ale",
-    srm: 6.5, color: [5, 8],
-    abv: [3, 5], ibu: [50, 100], og: [1.058, 1.08], fg: [1.008, 1.016],
-    blurb: "IPA speciale: stessa asciuttezza e stesso bilanciamento luppolato dell'americana, ma più scura. I malti scuri aggiungono supporto, non tostatura bruciata.",
+    srm: null, color: null,
+    abv: null, ibu: null, og: null, fg: null,
+    blurb: "IPA speciale: un contenitore per birre riconoscibili come IPA (luppolate, amare, abbastanza secche) ma con un elemento distintivo. I tipi definiti sono Belgian, Black, Brown, Red, Rye, White e Brut IPA, in forza session, standard o double: i dati vitali cambiano da tipo a tipo.",
   },
   {
     id: "21C", code: "21C", name: "Hazy IPA",
@@ -520,14 +520,14 @@ export const BJCP_STYLES: BjcpStyle[] = [
     categoryId: "23", category: "European Sour Ale", family: "Ale",
     srm: 2.5, color: [2, 3],
     abv: [2.8, 3.8], ibu: [3, 8], og: [1.028, 1.032], fg: [1.003, 1.006],
-    blurb: "Birra di frumento acida di Berlino, leggerissima e molto gasata, con acidità lattica pulita. I berlinesi la bevono con sciroppo di lampone o aspersio: Napoleone la chiamò «lo champagne del nord».",
+    blurb: "Birra di frumento acida di Berlino, leggerissima e molto gasata, con acidità lattica pulita. I berlinesi la bevono con sciroppo di lampone o di asperula (Waldmeister): le truppe di Napoleone la chiamarono «lo champagne del nord».",
   },
   {
     id: "23B", code: "23B", name: "Flanders Red Ale",
     categoryId: "23", category: "European Sour Ale", family: "Ale",
     srm: 13.5, color: [10, 17],
     abv: [4.6, 6.5], ibu: [10, 25], og: [1.048, 1.057], fg: [1.002, 1.012],
-    blurb: "Ale rossa delle Fiandre, acida e fruttata, invecchiata in botte di rovere. Il finale tannica e secco ricorda un vino rosso d'annata: Roeselare è la capitale.",
+    blurb: "Ale rossa delle Fiandre, acida e fruttata, invecchiata in botte di rovere. Il finale tannico e secco ricorda un vino rosso d'annata: Roeselare è la capitale.",
   },
   {
     id: "23C", code: "23C", name: "Oud Bruin",
@@ -541,14 +541,14 @@ export const BJCP_STYLES: BjcpStyle[] = [
     categoryId: "23", category: "European Sour Ale", family: "Fermentazione spontanea",
     srm: 4.5, color: [3, 6],
     abv: [5, 6.5], ibu: [0, 10], og: [1.04, 1.054], fg: [1.001, 1.01],
-    blurb: "Lambic: birra di frumento a fermentazione spontanea della valle della Senna, acida e funky, servita tradizionalmente senza gas. Nessun lievito aggiunto: raffredda in coolship e fermenta con Brettanomyces.",
+    blurb: "Lambic: birra di frumento a fermentazione spontanea della valle della Senna, acida e funky, servita tradizionalmente senza gas. Nessun lievito aggiunto: raffredda in coolship e fermenta con lieviti e batteri dell'ambiente (Brettanomyces, Pediococcus, Lactobacillus e altri).",
   },
   {
     id: "23E", code: "23E", name: "Gueuze",
     categoryId: "23", category: "European Sour Ale", family: "Fermentazione spontanea",
     srm: 5.5, color: [5, 6],
     abv: [5, 8], ibu: [0, 10], og: [1.04, 1.054], fg: [1, 1.006],
-    blurb: "Gueuze: taglio di lambic di 1, 2 e 3 anni, rifermentato in bottiglia. La «champagne di Bruxelles» — secca, acidissima, con carbonazione finissima.",
+    blurb: "Gueuze: taglio di lambic di 1, 2 e 3 anni, rifermentato in bottiglia. Lo «champagne di Bruxelles» — secca, acidissima, con carbonazione finissima.",
   },
   {
     id: "23F", code: "23F", name: "Fruit Lambic",
@@ -596,7 +596,7 @@ export const BJCP_STYLES: BjcpStyle[] = [
     id: "25B", code: "25B", name: "Saison",
     categoryId: "25", category: "Strong Belgian Ale", family: "Ale",
     srm: 9.5, color: [5, 14],
-    abv: [3.5, 5], ibu: [20, 35], og: [1.048, 1.065], fg: [1.002, 1.008],
+    abv: [5, 7], ibu: [20, 35], og: [1.048, 1.065], fg: [1.002, 1.008],
     blurb: "Saison: ale belga rinfrescante, molto attenuata, luppolata e amara, dal finale secchissimo. Lievito fruttato, speziato, a volte fenolico; nasce come birra dei contadini dell'Hainaut.",
   },
   {
@@ -604,7 +604,7 @@ export const BJCP_STYLES: BjcpStyle[] = [
     categoryId: "25", category: "Strong Belgian Ale", family: "Ale",
     srm: 4.5, color: [3, 6],
     abv: [7.5, 10.5], ibu: [22, 35], og: [1.07, 1.095], fg: [1.005, 1.016],
-    blurb: "Ale belga bionda molto forte, attenuata e fruttata più che speziata. Duvel dal 1871: lo zucchero candito alleggerisce il corpo e alza l'alcol.",
+    blurb: "Ale belga bionda molto forte, attenuata e fruttata più che speziata. Duvel (Moortgat, 1923; dorata dal 1970) è il riferimento: lo zucchero candito alleggerisce il corpo e alza l'alcol.",
   },
   {
     id: "26A", code: "26A", name: "Belgian Single",
@@ -646,7 +646,7 @@ export const BJCP_STYLES: BjcpStyle[] = [
     categoryId: "27", category: "Historical Beer", family: "Ale",
     srm: 15.5, color: [11, 20],
     abv: [4, 5.5], ibu: [15, 30], og: [1.044, 1.055], fg: [1.01, 1.018],
-    blurb: "Birra scura americana di Louisville, leggera e dissetante, con mais e un tocco di caramello. Intorno al 1900 era la birra quotidiana del Kentucky: fermentazione pulita, alta carbonazione, servita fresca.",
+    blurb: "Birra ambrata-bruna americana di Louisville, leggera e dissetante, con mais e un tocco di caramello. Intorno al 1900 era la birra quotidiana del Kentucky: fermentazione pulita, alta carbonazione, servita fresca.",
   },
   {
     id: "27-lichtenhainer", code: "27", name: "Lichtenhainer",
@@ -660,7 +660,7 @@ export const BJCP_STYLES: BjcpStyle[] = [
     categoryId: "27", category: "Historical Beer", family: "Ale",
     srm: 28.5, color: [22, 35],
     abv: [2.8, 3.6], ibu: [15, 20], og: [1.033, 1.038], fg: [1.012, 1.015],
-    blurb: "Brown ale londinese dolce e maltata, di bassa gradazione, con caramello e toffee. Nata nel 1902 come birra da bottiglia, la Mann's ne deteneva oltre il 90% del mercato britannico: oggi è quasi estinta.",
+    blurb: "Brown ale londinese dolce e maltata, di bassa gradazione, con caramello e toffee. Lanciata da Mann's nel 1902 come birra in bottiglia, «la più dolce di Londra»: oggi è quasi estinta.",
   },
   {
     id: "27-piwo-grodziskie", code: "27", name: "Piwo Grodziskie",
