@@ -17,6 +17,7 @@ describe('route condivisibili', () => {
     expect(parseRoute('#/birre?q=stout&stile=20B')).toEqual({ route: { name: 'catalog' }, search: 'q=stout&stile=20B' });
     expect(parseRoute('#/b/pilsner-urquell').route).toEqual({ name: 'beer', id: 'pilsner-urquell' });
     expect(parseRoute('#/a/saison-dupont').route).toEqual({ name: 'deepDetail', id: 'saison-dupont' });
+    expect(parseRoute('#/privacy').route).toEqual({ name: 'privacy' });
   });
   it('supporta gli stili storici e codifica gli identificatori', () => {
     expect(parseRoute(styleHref('27-kellerbier')).route).toEqual({ name: 'style', id: '27-kellerbier' });

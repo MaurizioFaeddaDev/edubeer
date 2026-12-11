@@ -398,3 +398,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--accent-ink); padding: 
 }
 
 .catalog-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; padding-block: 24px; }
+
+/* Privacy notice: a bit of air between section titles and text. */
+.privacy-page .reading-section h2 { margin-bottom: var(--s2, 8px); }
+.privacy-page .reading-section p + p { margin-top: var(--s3, 12px); }

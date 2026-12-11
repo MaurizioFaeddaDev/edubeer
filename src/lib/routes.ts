@@ -6,6 +6,7 @@ export type Route =
   | { name: 'compare' }
   | { name: 'deep' }
   | { name: 'deepDetail'; id: string }
+  | { name: 'privacy' }
   | { name: 'notFound' };
 
 export function parseRoute(hash: string): { route: Route; search: string } {
@@ -29,6 +30,7 @@ export function parseRoute(hash: string): { route: Route; search: string } {
     '/': { name: 'styles' }, '/stili': { name: 'styles' },
     '/birre': { name: 'catalog' }, '/confronta': { name: 'compare' },
     '/approfondimenti': { name: 'deep' },
+    '/privacy': { name: 'privacy' },
   };
   return { route: named[path] ?? { name: 'notFound' }, search };
 }
