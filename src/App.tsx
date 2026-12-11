@@ -9,6 +9,7 @@ import { DeepDiveList, DeepDivePage } from './ui/DeepDives';
 import { StyleGuide } from './ui/StyleGuide';
 import { StylePage } from './ui/StylePage';
 import { CompareView } from './ui/CompareView';
+import { PrivacyPage } from './ui/PrivacyPage';
 import { SearchBar } from './ui/SearchBar';
 import { ExportCsvButton } from './ui/ExportCsvButton';
 import { applyCompareLink, useCompare } from './lib/compare';
@@ -147,7 +148,7 @@ export default function App({ introduction, preview = false, brandGraphic }: { i
   useEffect(() => {
     const section = route.name === 'style' ? style?.name : route.name === 'beer' ? beer?.name
       : route.name === 'deepDetail' ? deep?.name : route.name === 'catalog' ? 'Le birre'
-      : route.name === 'compare' ? 'Confronta gli stili' : route.name === 'deep' ? 'Approfondimenti' : 'Atlante degli stili';
+      : route.name === 'compare' ? 'Confronta gli stili' : route.name === 'privacy' ? 'Privacy' : route.name === 'deep' ? 'Approfondimenti' : 'Atlante degli stili';
     document.title = `${section ?? 'Scheda non trovata'} · EduBeer`;
   }, [route.name, style?.name, beer?.name, deep?.name]);
   const searchValue = route.name === 'catalog' ? query.text : route.name === 'styles' ? styleQuery.text : searchDraft;
@@ -195,9 +196,10 @@ export default function App({ introduction, preview = false, brandGraphic }: { i
       {route.name === 'compare' && <CompareView onGoStyles={() => go('/')} />}
       {import.meta.env.DEV && route.name === 'deep' && <DeepDiveList text={deepText} onText={updateDeepText} />}
       {import.meta.env.DEV && route.name === 'deepDetail' && (deep ? <DeepDivePage species={deep} onOpenStyle={openStyle} onBack={() => go(returns.current.deep)} /> : <NotFound label="Questo approfondimento non esiste." href="#/approfondimenti" />)}
+      {route.name === 'privacy' && <PrivacyPage />}
       {route.name === 'notFound' && <NotFound label="L’indirizzo richiesto non corrisponde a una pagina dell’atlante." href="#/" />}
     </main>
-    <footer className="footer"><a className="footer-brand" href="#/">EduBeer</a><p>La birra si conosce, un dettaglio alla volta.</p><a href="https://www.bjcp.org/bjcp-style-guidelines/" target="_blank" rel="noreferrer">Fonte: BJCP 2021</a></footer>
+    <footer className="footer"><a className="footer-brand" href="#/">EduBeer</a><p>La birra si conosce, un dettaglio alla volta.</p><a href="https://www.bjcp.org/bjcp-style-guidelines/" target="_blank" rel="noreferrer">Fonte: BJCP 2021</a><a href="#/privacy">Privacy</a></footer>
   </div>;
 }
 function NotFound({ label, href }: { label: string; href: string }) {
